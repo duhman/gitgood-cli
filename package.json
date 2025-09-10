@@ -1,0 +1,42 @@
+{
+  "name": "gitgood-cli",
+  "version": "0.1.0",
+  "description": "Interactive Git learning experience for the terminal (CLI version of Git Good)",
+  "license": "MIT",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "gitgood": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "pkg": "pkg --compress Brotli --public --targets node20-macos-x64,node20-macos-arm64,node20-linux-x64 --out-path build .",
+    "release": "tsx scripts/release.ts"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "pkg": {
+    "assets": [],
+    "targets": [
+      "node20-macos-x64",
+      "node20-macos-arm64",
+      "node20-linux-x64"
+    ],
+    "outputPath": "build",
+    "bin": "dist/index.js",
+    "scripts": [
+      "dist/**/*.js"
+    ]
+  }
+}
